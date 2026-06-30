@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Autonova AI — Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#0a0a0f;color:#fff;overflow:hidden}
+.deck{width:100vw;height:100vh;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;padding:80px;opacity:0;transition:opacity 0.4s}
+.slide.active{display:flex;opacity:1}
+.slide-num{position:absolute;bottom:32px;right:48px;font-size:0.8rem;color:rgba(255,255,255,0.3);font-weight:500}
+.nav{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:100}
+.nav button{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);color:#fff;padding:10px 24px;border-radius:8px;cursor:pointer;font-size:0.85rem;font-weight:600;font-family:'Inter',sans-serif;transition:background 0.2s}
+.nav button:hover{background:rgba(124,92,252,0.4)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#7c5cfc,#22d3a5);transition:width 0.4s;z-index:100}
+.tag{display:inline-block;background:rgba(124,92,252,0.2);border:1px solid rgba(124,92,252,0.4);color:#a78bfa;font-size:0.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:20px}
+.accent{color:#a78bfa}
+.green{color:#22d3a5}
+
+/* Slide layouts */
+.s-cover{background:linear-gradient(135deg,#0a0010 0%,#0a0a0f 50%,#000508 100%);text-align:center}
+.s-cover::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(ellipse,rgba(124,92,252,0.15) 0%,transparent 70%);pointer-events:none}
+.logo-big{font-size:3rem;font-weight:900;letter-spacing:-1px;margin-bottom:8px}
+.logo-big span{color:#7c5cfc}
+.tagline{font-size:1.3rem;color:rgba(255,255,255,0.5);font-weight:400;margin-bottom:48px}
+.hero-metric{display:flex;gap:48px;justify-content:center;margin-top:48px;padding-top:48px;border-top:1px solid rgba(255,255,255,0.08)}
+.hm-num{font-size:2.5rem;font-weight:900;color:#7c5cfc}
+.hm-label{font-size:0.8rem;color:rgba(255,255,255,0.4);margin-top:4px}
+
+.s-light{background:#fff;color:#0f0f1a}
+.s-light .tag{background:rgba(124,92,252,0.1);color:#7c5cfc;border-color:rgba(124,92,252,0.2)}
+.s-light .slide-num{color:rgba(0,0,0,0.2)}
+.s-light .nav button{background:rgba(0,0,0,0.06);border-color:rgba(0,0,0,0.1);color:#0f0f1a}
+
+h1{font-size:clamp(2.2rem,4vw,4rem);font-weight:900;letter-spacing:-2px;line-height:1.05;text-align:center;margin-bottom:20px}
+h2{font-size:clamp(1.8rem,3vw,3rem);font-weight:900;letter-spacing:-1px;line-height:1.1;margin-bottom:16px}
+.sub{font-size:1.1rem;color:rgba(255,255,255,0.5);max-width:640px;text-align:center;line-height:1.7;margin:0 auto}
+.sub-dark{color:rgba(0,0,0,0.5)}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;width:100%;max-width:1100px;align-items:start}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;width:100%;max-width:1100px}
+
+.card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:32px}
+.card-light{background:#f9fafb;border:1.5px solid #e5e7eb;border-radius:20px;padding:28px;color:#0f0f1a}
+.card-icon{font-size:2rem;margin-bottom:14px}
+.card h3{font-size:1.1rem;font-weight:800;margin-bottom:8px}
+.card p,.card-light p{font-size:0.88rem;line-height:1.65;color:rgba(255,255,255,0.5)}
+.card-light p{color:#6b7280}
+.big-num{font-size:2.5rem;font-weight:900;color:#7c5cfc;letter-spacing:-1px;display:block;margin-bottom:4px}
+.big-num-green{font-size:2.5rem;font-weight:900;color:#22d3a5;letter-spacing:-1px;display:block;margin-bottom:4px}
+
+.problem-list{list-style:none;display:flex;flex-direction:column;gap:16px;width:100%;max-width:700px}
+.problem-list li{display:flex;align-items:flex-start;gap:16px;font-size:1rem;line-height:1.5}
+.pill{width:28px;height:28px;border-radius:8px;background:rgba(239,68,68,0.15);color:#f87171;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;margin-top:2px}
+.pill.green{background:rgba(34,211,165,0.15);color:#22d3a5}
+
+.pipeline{display:flex;align-items:center;gap:0;width:100%;max-width:1000px;margin-top:16px}
+.pipe-step{flex:1;text-align:center;position:relative}
+.pipe-step::after{content:'→';position:absolute;right:-16px;top:28px;color:rgba(255,255,255,0.2);font-size:1.4rem}
+.pipe-step:last-child::after{display:none}
+.pipe-icon{width:64px;height:64px;border-radius:16px;background:rgba(124,92,252,0.15);border:1px solid rgba(124,92,252,0.3);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 12px}
+.pipe-label{font-size:0.78rem;font-weight:700;color:#a78bfa}
+.pipe-sub{font-size:0.68rem;color:rgba(255,255,255,0.35);margin-top:3px}
+
+.traction-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;width:100%;max-width:1100px}
+.traction-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:28px;text-align:center}
+.t-num{font-size:2.8rem;font-weight:900;letter-spacing:-1px;color:#a78bfa}
+.t-label{font-size:0.78rem;color:rgba(255,255,255,0.4);margin-top:6px;font-weight:500}
+
+.roadmap{display:flex;flex-direction:column;gap:16px;width:100%;max-width:700px}
+.rm-item{display:flex;align-items:center;gap:20px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:20px 24px}
+.rm-q{font-size:0.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7c5cfc;min-width:64px}
+.rm-text{font-size:0.95rem;font-weight:600}
+.rm-sub{font-size:0.8rem;color:rgba(255,255,255,0.4);margin-top:3px}
+.rm-dot{width:10px;height:10px;border-radius:50%;background:#7c5cfc;flex-shrink:0}
+.rm-dot.done{background:#22d3a5}
+
+.ask-big{font-size:5rem;font-weight:900;letter-spacing:-3px;color:#7c5cfc;line-height:1}
+.ask-sub{font-size:1rem;color:rgba(255,255,255,0.4);margin-top:8px}
+.use-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:600px;margin-top:32px}
+.use-item{display:flex;align-items:center;gap:12px;font-size:0.9rem}
+.use-dot{width:8px;height:8px;border-radius:50%;background:#22d3a5;flex-shrink:0}
+
+.contact-box{text-align:center;margin-top:40px}
+.contact-box a{color:#a78bfa;text-decoration:none;font-size:1.1rem;font-weight:600}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<div class="deck">
+
+<!-- SLIDE 1: COVER -->
+<div class="slide s-cover active" id="s1">
+  <div class="logo-big">Autonova<span>.ai</span></div>
+  <div class="tagline">AI Automation Suite for the Creator Economy</div>
+  <h1>Your AI Content Team.<br/><span class="accent">One Platform. Zero Effort.</span></h1>
+  <div class="hero-metric">
+    <div class="text-center"><div class="hm-num">$0.05</div><div class="hm-label">Cost per AI video</div></div>
+    <div class="text-center"><div class="hm-num">40+</div><div class="hm-label">Videos auto-generated</div></div>
+    <div class="text-center"><div class="hm-num">5</div><div class="hm-label">Products in suite</div></div>
+  </div>
+  <div class="slide-num">1 / 10</div>
+</div>
+
+<!-- SLIDE 2: PROBLEM -->
+<div class="slide" id="s2">
+  <div class="tag">The Problem</div>
+  <h2>Content creation is<br/><span class="accent">broken for everyone</span></h2>
+  <ul class="problem-list" style="margin-top:32px">
+    <li><div class="pill">✗</div><div><strong>Creators</strong> spend 8–20 hours per video — editing, scripting, voiceover, posting. Most can't scale past 1–2 videos/week.</div></li>
+    <li><div class="pill">✗</div><div><strong>Brands & SMBs</strong> pay €500–€5,000 per video to agencies. Most can't afford consistent output.</div></li>
+    <li><div class="pill">✗</div><div><strong>Job seekers</strong> apply to 100s of jobs manually, fail interview prep, and struggle to upskill fast enough.</div></li>
+    <li><div class="pill">✗</div><div><strong>Result:</strong> €500B+ market severely underserved by fragmented, expensive, slow tools.</div></li>
+  </ul>
+  <div class="slide-num">2 / 10</div>
+</div>
+
+<!-- SLIDE 3: SOLUTION -->
+<div class="slide" id="s3">
+  <div class="tag">The Solution</div>
+  <h2>Full AI automation.<br/><span class="accent">Every step. Every platform.</span></h2>
+  <div class="pipeline" style="margin-top:40px">
+    <div class="pipe-step">
+      <div class="pipe-icon">💡</div>
+      <div class="pipe-label">Topic</div>
+      <div class="pipe-sub">AI suggests or you pick</div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-icon">✍️</div>
+      <div class="pipe-label">Script</div>
+      <div class="pipe-sub">60s punchy explainer</div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-icon">🎙️</div>
+      <div class="pipe-label">Voice</div>
+      <div class="pipe-sub">Natural AI voiceover</div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-icon">🎬</div>
+      <div class="pipe-label">Video</div>
+      <div class="pipe-sub">Diagrams + captions</div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-icon">🚀</div>
+      <div class="pipe-label">Published</div>
+      <div class="pipe-sub">All platforms auto</div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:40px">From idea to published video in minutes. No editing. No agency. No €500 invoice.</p>
+  <div class="slide-num">3 / 10</div>
+</div>
+
+<!-- SLIDE 4: PRODUCT SUITE -->
+<div class="slide" id="s4">
+  <div class="tag">Product Suite</div>
+  <h2>6 AI products.<br/><span class="accent">One platform.</span></h2>
+  <div class="three-col" style="margin-top:36px">
+    <div class="card">
+      <div class="card-icon">🎬</div>
+      <h3>AI Video Factory <span style="font-size:0.65rem;color:#22d3a5;font-weight:700;">LIVE</span></h3>
+      <p>Topic → Script → Voice → Video → Posted. $0.05/video. 40+ videos generated.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📅</div>
+      <h3>Social Automation <span style="font-size:0.65rem;color:#22d3a5;font-weight:700;">LIVE</span></h3>
+      <p>Auto-post to YouTube, TikTok, Instagram, LinkedIn, Facebook from one dashboard.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💼</div>
+      <h3>AI Job Autopilot <span style="font-size:0.65rem;color:#a78bfa;font-weight:700;">BETA</span></h3>
+      <p>Scrapes jobs, tailors CV, writes cover letters, applies automatically.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎓</div>
+      <h3>AI Tutor <span style="font-size:0.65rem;color:#a78bfa;font-weight:700;">BETA</span></h3>
+      <p>Conversational AI that talks, listens, and trains users on any skill 24/7.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h3>AI Marketing Suite <span style="font-size:0.65rem;color:rgba(255,255,255,0.3);font-weight:700;">SOON</span></h3>
+      <p>Full-funnel campaign automation — ads, landing pages, email sequences.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎤</div>
+      <h3>Interview Coach <span style="font-size:0.65rem;color:rgba(255,255,255,0.3);font-weight:700;">SOON</span></h3>
+      <p>AI interviewer with real-time feedback on answers, confidence, and delivery.</p>
+    </div>
+  </div>
+  <div class="slide-num">4 / 10</div>
+</div>
+
+<!-- SLIDE 5: TRACTION -->
+<div class="slide" id="s5">
+  <div class="tag">Traction</div>
+  <h2>Built, shipped,<br/><span class="accent">and running.</span></h2>
+  <div class="traction-grid" style="margin-top:40px">
+    <div class="traction-card">
+      <div class="t-num">40+</div>
+      <div class="t-label">Videos auto-generated & published</div>
+    </div>
+    <div class="traction-card">
+      <div class="t-num">$0.05</div>
+      <div class="t-label">Cost per video vs €500 agency</div>
+    </div>
+    <div class="traction-card">
+      <div class="t-num">5</div>
+      <div class="t-label">Platforms connected & posting</div>
+    </div>
+    <div class="traction-card">
+      <div class="t-num">6</div>
+      <div class="t-label">AI products built & working</div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:36px">All products built in-house. No external team. No agency. Fully functional on localhost — currently packaging for SaaS launch.</p>
+  <div class="slide-num">5 / 10</div>
+</div>
+
+<!-- SLIDE 6: MARKET -->
+<div class="slide" id="s6">
+  <div class="tag">Market Opportunity</div>
+  <h2>Three massive<br/><span class="accent">converging markets</span></h2>
+  <div class="three-col" style="margin-top:40px">
+    <div class="card" style="text-align:center">
+      <span class="big-num">$250B</span>
+      <h3>Creator Economy</h3>
+      <p>250M+ content creators globally. Growing 30% YoY. Desperate for tools that save time and scale output.</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <span class="big-num">$500B</span>
+      <h3>Digital Marketing</h3>
+      <p>SMBs and agencies spending billions on content. AI can cut costs by 90% while 10x-ing output.</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <span class="big-num">$60B</span>
+      <h3>EdTech / Career Tech</h3>
+      <p>200M+ job seekers in EU alone. AI tutoring and auto-apply tools are early and underserved.</p>
+    </div>
+  </div>
+  <div class="slide-num">6 / 10</div>
+</div>
+
+<!-- SLIDE 7: BUSINESS MODEL -->
+<div class="slide" id="s7">
+  <div class="tag">Business Model</div>
+  <h2>SaaS subscription.<br/><span class="accent">Simple and scalable.</span></h2>
+  <div class="three-col" style="margin-top:40px">
+    <div class="card" style="text-align:center">
+      <span class="big-num">€0</span>
+      <h3>Starter</h3>
+      <p>5 videos/month, basic templates, YouTube posting. Freemium funnel.</p>
+    </div>
+    <div class="card" style="text-align:center;border-color:rgba(124,92,252,0.4);background:rgba(124,92,252,0.08)">
+      <span class="big-num">€49</span>
+      <h3>Creator ★</h3>
+      <p>50 videos/month, 5 platforms, analytics, content planner AI. Core revenue tier.</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <span class="big-num">€199</span>
+      <h3>Agency</h3>
+      <p>Unlimited videos, white-label, 10 workspaces, API access. High-value B2B tier.</p>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:32px"><span class="green">100 Creator customers = €58,800 ARR.</span> Target: 500 customers by end of Year 1.</p>
+  <div class="slide-num">7 / 10</div>
+</div>
+
+<!-- SLIDE 8: ROADMAP -->
+<div class="slide" id="s8">
+  <div class="tag">Roadmap</div>
+  <h2>From prototype<br/><span class="accent">to market leader</span></h2>
+  <div class="roadmap" style="margin-top:36px">
+    <div class="rm-item">
+      <div class="rm-dot done"></div>
+      <div class="rm-q">Now</div>
+      <div><div class="rm-text">6 AI products built, live landing page, waitlist open</div><div class="rm-sub">autonova-landing.vercel.app · 40+ videos generated · 5 platforms connected</div></div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot"></div>
+      <div class="rm-q">Q3 2026</div>
+      <div><div class="rm-text">Public SaaS launch — Video Factory + Social Automation</div><div class="rm-sub">100 beta users · First €4,900 MRR · ProductHunt launch</div></div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot"></div>
+      <div class="rm-q">Q4 2026</div>
+      <div><div class="rm-text">Launch AI Job Autopilot + Interview Coach</div><div class="rm-sub">Expand to career market · €25,000 MRR target</div></div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot"></div>
+      <div class="rm-q">2027</div>
+      <div><div class="rm-text">EU market expansion · AI Marketing Suite launch · Series A</div><div class="rm-sub">€500k ARR · Team of 5 · Offices in Vienna or Berlin</div></div>
+    </div>
+  </div>
+  <div class="slide-num">8 / 10</div>
+</div>
+
+<!-- SLIDE 9: THE ASK -->
+<div class="slide" id="s9">
+  <div class="tag">The Ask</div>
+  <h2>Seed funding to<br/><span class="accent">go from 0 to 1,000 users</span></h2>
+  <div style="display:flex;gap:64px;align-items:center;margin-top:40px">
+    <div style="text-align:center">
+      <div class="ask-big">€150k</div>
+      <div class="ask-sub">Seed round target</div>
+      <p style="font-size:0.8rem;color:rgba(255,255,255,0.3);margin-top:8px">aws Seedfinancing / EIC / Angel</p>
+    </div>
+    <div class="use-grid">
+      <div class="use-item"><div class="use-dot"></div><div><strong>40%</strong> — Product & engineering (deploy, scale infra)</div></div>
+      <div class="use-item"><div class="use-dot"></div><div><strong>25%</strong> — Marketing & user acquisition</div></div>
+      <div class="use-item"><div class="use-dot"></div><div><strong>20%</strong> — Team (first 2 hires)</div></div>
+      <div class="use-item"><div class="use-dot"></div><div><strong>15%</strong> — Legal, compliance, EU company setup</div></div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:40px">Also applying to: <strong>aws Seedfinancing Austria</strong> · <strong>EIC Accelerator EU</strong> · <strong>EXIST Germany</strong></p>
+  <div class="slide-num">9 / 10</div>
+</div>
+
+<!-- SLIDE 10: CLOSE -->
+<div class="slide s-cover" id="s10">
+  <div class="tag">Let's Build Together</div>
+  <h1>The creator economy<br/>runs on content.<br/><span class="accent">We make it free.</span></h1>
+  <div class="hero-metric">
+    <div class="text-center"><div class="hm-num" style="font-size:1.1rem;color:#fff">🌐</div><div class="hm-label">autonova-landing.vercel.app</div></div>
+    <div class="text-center"><div class="hm-num" style="font-size:1.1rem;color:#fff">✉️</div><div class="hm-label">hello@autonova.ai</div></div>
+    <div class="text-center"><div class="hm-num" style="font-size:1.1rem;color:#fff">📍</div><div class="hm-label">Vienna, Austria 🇦🇹</div></div>
+  </div>
+  <div class="slide-num">10 / 10</div>
+</div>
+
+</div><!-- /deck -->
+
+<div class="nav">
+  <button onclick="prev()">← Prev</button>
+  <button onclick="next()">Next →</button>
+</div>
+
+<script>
+let current = 1;
+const total = 10;
+
+function show(n) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.getElementById('s' + n).classList.add('active');
+  document.getElementById('progress').style.width = (n / total * 100) + '%';
+}
+
+function next() { if (current < total) { current++; show(current); } }
+function prev() { if (current > 1) { current--; show(current); } }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') next();
+  if (e.key === 'ArrowLeft') prev();
+});
+
+show(1);
+</script>
+</body>
+</html>
